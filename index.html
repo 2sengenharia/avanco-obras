@@ -235,18 +235,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=22225758"></script>
-<script src="data/quando.js?v=22225758"></script>
-<script src="data/rede.js?v=22225758"></script>
-<script src="data/bacias.js?v=22225758"></script>
-<script src="data/areas.js?v=22225758"></script>
-<script src="data/ete.js?v=22225758"></script>
-<script src="data/nascentes.js?v=22225758"></script>
-<script src="data/nasc50.js?v=22225758"></script>
-<script src="data/uc.js?v=22225758"></script>
-<script src="data/eee.js?v=22225758"></script>
-<script src="data/recalque.js?v=22225758"></script>
-<script src="data/faixas.js?v=22225758"></script>
+<script src="data/logo.js?v=22230005"></script>
+<script src="data/quando.js?v=22230005"></script>
+<script src="data/rede.js?v=22230005"></script>
+<script src="data/bacias.js?v=22230005"></script>
+<script src="data/areas.js?v=22230005"></script>
+<script src="data/ete.js?v=22230005"></script>
+<script src="data/nascentes.js?v=22230005"></script>
+<script src="data/nasc50.js?v=22230005"></script>
+<script src="data/uc.js?v=22230005"></script>
+<script src="data/eee.js?v=22230005"></script>
+<script src="data/recalque.js?v=22230005"></script>
+<script src="data/faixas.js?v=22230005"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -261,11 +261,11 @@ const FUNDOS = {
   satelite:{n:'Satélite',t:E+'World_Imagery'+T,r:E+'Reference/World_Boundaries_and_Places'+T,mz:19,p:E+'World_Imagery'+P},
   hibrido:{n:'Híbrido',t:E+'World_Imagery'+T,r:E+'Reference/World_Transportation'+T,r2:E+'Reference/World_Boundaries_and_Places'+T,mz:19,p:E+'World_Imagery'+P}
 };
-const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r','r2'].forEach(x=>{ if(!f[x]) return; const id='f-'+k+'-'+x; FS[id]={type:'raster',tiles:[f[x]],tileSize:256,maxzoom:f.mz,attribution:'Fundo © Esri'}; FL.push({id,type:'raster',source:id,layout:{visibility:k==='satelite'?'visible':'none'}}); }); });
+const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r','r2'].forEach(x=>{ if(!f[x]) return; const id='f-'+k+'-'+x; FS[id]={type:'raster',tiles:[f[x]],tileSize:256,maxzoom:f.mz,attribution:'Fundo © Esri'}; FL.push({id,type:'raster',source:id,layout:{visibility:k==='hibrido'?'visible':'none'}}); }); });
 const ESTILOS = {noite:{n:'Noite',f:'escuro',brilho:1}, editorial:{n:'Editorial',f:'claro',brilho:0}, satelite:{n:'Satélite',f:'satelite',brilho:1}};
 const ST = ['Executado','Projetado','Paralisado','Cancelado'];
 const VAR = {Executado:'--ok',Projetado:'--proj',Paralisado:'--par',Cancelado:'--canc'};
-let estilo='satelite', fundo='satelite', mun='', stOn=new Set(ST);
+let estilo='satelite', fundo='hibrido', mun='', stOn=new Set(ST);
 const cor = v => getComputedStyle(document.body).getPropertyValue(v).trim();
 const fmt = (n,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 
