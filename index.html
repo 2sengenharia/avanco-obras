@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avanço de Obras · Acciona Bloco 02 · 2S</title>
+<title>Avanço de Obras · Paraná · Lote 02</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="lib/maplibre-gl.css" rel="stylesheet">
@@ -30,6 +30,10 @@ body.semD #dir{transform:translateX(calc(100% + 16px))}
 
 .marcas i{width:1px;height:26px;background:#ddd;flex:none}
 .rol{overflow:auto;padding:0 18px 18px;scrollbar-width:thin;scrollbar-color:var(--trilho) transparent}
+.tit{padding:16px 18px 0}
+.tit h1{font-size:19px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.tit small{display:block;color:var(--txt2);font-size:11px;font-weight:700;margin-top:4px;letter-spacing:.12em;text-transform:uppercase}
+.marcas{margin-bottom:12px!important}
 .cab{padding:14px 18px 12px;display:flex;gap:12px;align-items:center}
 .logo{background:#fff;border-radius:12px;padding:7px 10px;display:flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .logo img{height:30px;display:block}
@@ -151,16 +155,17 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 .maplibregl-ctrl-scale{background:var(--painel)!important;color:var(--txt2)!important;border-color:var(--txt3)!important;font:600 10px "JetBrains Mono"!important}
 .maplibregl-ctrl-attrib{background:transparent!important;color:var(--txt3)!important;font-size:9px}
 .maplibregl-ctrl-attrib a{color:var(--txt3)!important}
-#carga{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;transition:opacity .7s}
+#carga{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:200;transition:opacity .6s}
 #carga div{text-align:center;color:var(--txt2);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-#carga img{height:54px;background:#fff;padding:12px 16px;border-radius:16px;margin-bottom:18px;animation:pulsa 1.6s ease-in-out infinite}
+#carga img{width:min(300px,56vw);height:auto;animation:entra .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes pulsa{50%{transform:scale(1.05);opacity:.75}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="t-noite">
 <div id="mapa"></div>
-<div id="carga"><div><img id="lg0" alt="2S"><br>Carregando o mapa</div></div>
+<div id="carga"><img id="lg0" alt="2S Engenharia e Geotecnologia"></div>
 
 <div class="barra">
   <button id="bLimpo" title="Esconder os painéis e deixar só o mapa">◧ Só o mapa <kbd>H</kbd></button>
@@ -170,8 +175,8 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 
 <aside class="painel" id="esq">
   <button class="aba" id="abaE" title="Esconder este painel">‹</button>
+  <div class="tit"><h1>Avanço de Obras</h1><small>Paraná · Lote 02 · Esgotamento sanitário</small></div>
   <div class="marcas"><img id="lg1" alt="2S Engenharia e Geotecnologia"><i></i><img id="lgA" alt="Acciona"><i></i><img id="lgS" alt="Sanepar"></div>
-  <div class="cab"><div><h1>Avanço de Obras</h1><small>Esgotamento sanitário · Bloco 02 · Paraná</small></div></div>
   <div class="rol">
     <select id="selMun" aria-label="Município"></select>
     <a id="b3d" target="_blank" rel="noopener" hidden>Ver o mapa 3D desta cidade</a>
@@ -224,18 +229,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=22222711"></script>
-<script src="data/quando.js?v=22222711"></script>
-<script src="data/rede.js?v=22222711"></script>
-<script src="data/bacias.js?v=22222711"></script>
-<script src="data/areas.js?v=22222711"></script>
-<script src="data/ete.js?v=22222711"></script>
-<script src="data/nascentes.js?v=22222711"></script>
-<script src="data/nasc50.js?v=22222711"></script>
-<script src="data/uc.js?v=22222711"></script>
-<script src="data/eee.js?v=22222711"></script>
-<script src="data/recalque.js?v=22222711"></script>
-<script src="data/faixas.js?v=22222711"></script>
+<script src="data/logo.js?v=22222854"></script>
+<script src="data/quando.js?v=22222854"></script>
+<script src="data/rede.js?v=22222854"></script>
+<script src="data/bacias.js?v=22222854"></script>
+<script src="data/areas.js?v=22222854"></script>
+<script src="data/ete.js?v=22222854"></script>
+<script src="data/nascentes.js?v=22222854"></script>
+<script src="data/nasc50.js?v=22222854"></script>
+<script src="data/uc.js?v=22222854"></script>
+<script src="data/eee.js?v=22222854"></script>
+<script src="data/recalque.js?v=22222854"></script>
+<script src="data/faixas.js?v=22222854"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -361,7 +366,7 @@ map.on('load', () => {
     new maplibregl.Popup({offset:6}).setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Bacia ${p.sub||''}</h3><div class="sb">${p.mun||''}${p.loc?' · '+p.loc:''}</div><table><tr><td>Situação</td><td>${p.sit||'—'}</td></tr><tr><td>Área</td><td>${fmt(+p.ha,1)} ha</td></tr></table></div>`).addTo(map); });
 
   montaCamadas(); montaFundos(); montaEstilos(); montaMun(); atualiza();
-  setTimeout(()=>{ $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),700); },350);
+  setTimeout(()=>{ $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),600); },Math.max(350,1500-performance.now()));
 });
 
 // ---- painel direito ----
