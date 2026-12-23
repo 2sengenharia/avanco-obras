@@ -170,13 +170,13 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body class="t-noite">
+<body class="t-editorial">
 <div id="mapa"></div>
 <div id="carga"><div><img id="lg0" alt="2S Engenharia e Geotecnologia"><i></i></div></div>
 
 <div class="barra">
   <button id="bLimpo" title="Esconder os painéis e deixar só o mapa">◧ Só o mapa <kbd>H</kbd></button>
-  <button id="bTema" title="Trocar entre modo claro e modo escuro">☀ Modo claro</button>
+  <button id="bTema" title="Trocar entre modo claro e modo escuro">☾ Modo escuro</button>
   <button id="bCheia" title="Tela cheia">⛶ Tela cheia <kbd>F</kbd></button>
   <button id="bTudo" title="Voltar a ver tudo">⌖ Ver tudo</button>
 </div>
@@ -237,18 +237,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=23175509"></script>
-<script src="data/quando.js?v=23175509"></script>
-<script src="data/rede.js?v=23175509"></script>
-<script src="data/bacias.js?v=23175509"></script>
-<script src="data/areas.js?v=23175509"></script>
-<script src="data/ete.js?v=23175509"></script>
-<script src="data/nascentes.js?v=23175509"></script>
-<script src="data/nasc50.js?v=23175509"></script>
-<script src="data/uc.js?v=23175509"></script>
-<script src="data/eee.js?v=23175509"></script>
-<script src="data/recalque.js?v=23175509"></script>
-<script src="data/faixas.js?v=23175509"></script>
+<script src="data/logo.js?v=23180041"></script>
+<script src="data/quando.js?v=23180041"></script>
+<script src="data/rede.js?v=23180041"></script>
+<script src="data/bacias.js?v=23180041"></script>
+<script src="data/areas.js?v=23180041"></script>
+<script src="data/ete.js?v=23180041"></script>
+<script src="data/nascentes.js?v=23180041"></script>
+<script src="data/nasc50.js?v=23180041"></script>
+<script src="data/uc.js?v=23180041"></script>
+<script src="data/eee.js?v=23180041"></script>
+<script src="data/recalque.js?v=23180041"></script>
+<script src="data/faixas.js?v=23180041"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -263,11 +263,11 @@ const FUNDOS = {
   satelite:{n:'Satélite',t:E+'World_Imagery'+T,r:E+'Reference/World_Boundaries_and_Places'+T,mz:19,p:E+'World_Imagery'+P},
   hibrido:{n:'Híbrido',t:E+'World_Imagery'+T,r:E+'Reference/World_Transportation'+T,r2:E+'Reference/World_Boundaries_and_Places'+T,mz:19,p:E+'World_Imagery'+P}
 };
-const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r','r2'].forEach(x=>{ if(!f[x]) return; const id='f-'+k+'-'+x; FS[id]={type:'raster',tiles:[f[x]],tileSize:256,maxzoom:f.mz,attribution:'Fundo © Esri'}; FL.push({id,type:'raster',source:id,layout:{visibility:k==='escuro'?'visible':'none'}}); }); });
+const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r','r2'].forEach(x=>{ if(!f[x]) return; const id='f-'+k+'-'+x; FS[id]={type:'raster',tiles:[f[x]],tileSize:256,maxzoom:f.mz,attribution:'Fundo © Esri'}; FL.push({id,type:'raster',source:id,layout:{visibility:k==='claro'?'visible':'none'}}); }); });
 const ESTILOS = {noite:{n:'Noite',f:'escuro',brilho:1}, editorial:{n:'Editorial',f:'claro',brilho:0}, satelite:{n:'Satélite',f:'satelite',brilho:1}};
 const ST = ['Executado','Projetado','Paralisado','Cancelado'];
 const VAR = {Executado:'--ok',Projetado:'--proj',Paralisado:'--par',Cancelado:'--canc'};
-let estilo='noite', fundo='escuro', mun='', stOn=new Set(ST);
+let estilo='editorial', fundo='claro', mun='', stOn=new Set(ST);
 const cor = v => getComputedStyle(document.body).getPropertyValue(v).trim();
 const fmt = (n,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 
@@ -324,7 +324,7 @@ map.on('load', () => {
   L({id:'bacias-f',type:'fill',source:'bacias',paint:{'fill-color':CORB,'fill-opacity':['case',['boolean',['feature-state','h'],false],.42,.24]}});
   L({id:'faixas-f',type:'fill',source:'faixas',minzoom:11.5,paint:{'fill-color':'#B388FF','fill-opacity':.28}});
   L({id:'faixas-l',type:'line',source:'faixas',minzoom:11.5,paint:{'line-color':'#B388FF','line-width':1.6,'line-dasharray':[3,2]}});
-  L({id:'rede-brilho',type:'line',source:'rede',minzoom:12.5,filter:filtroRede(['==',['get','st'],'Executado']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cor('--ok'),'line-blur':6,'line-opacity':.55,'line-width':['interpolate',['linear'],['zoom'],8,3,13,7,17,14]}});
+  L({id:'rede-brilho',type:'line',source:'rede',minzoom:12.5,filter:filtroRede(['==',['get','st'],'Executado']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cor('--ok'),'line-blur':6,'line-opacity':ESTILOS[estilo].brilho?.55:0,'line-width':['interpolate',['linear'],['zoom'],8,3,13,7,17,14]}});
   L({id:'rede',type:'line',source:'rede',minzoom:11.5,filter:filtroRede(['==',['get','orig'],'ArcGIS']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':corSt(),'line-opacity':['interpolate',['linear'],['zoom'],11.5,0,12.5,1],'line-width':['interpolate',['linear'],['zoom'],8,1,12,1.8,15,3.2,18,6]}});
   L({id:'rede-novo',type:'line',source:'rede',minzoom:11.5,filter:filtroRede(['==',['get','orig'],'A subir']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cor('--novo'),'line-opacity':['interpolate',['linear'],['zoom'],11.5,0,12.5,.9],'line-width':['interpolate',['linear'],['zoom'],8,.7,12,1.2,15,1.9,18,3.4]}});
   { const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); x.lineJoin='round'; x.lineCap='round'; x.beginPath(); x.moveTo(10,10); x.lineTo(56,32); x.lineTo(10,54); x.lineTo(22,32); x.closePath(); x.lineWidth=5; x.strokeStyle='rgba(8,10,12,.92)'; x.stroke(); x.fillStyle='#FFFFFF'; x.fill(); map.addImage('seta',x.getImageData(0,0,64,64),{pixelRatio:2}); }
@@ -380,7 +380,6 @@ map.on('load', () => {
     new maplibregl.Popup({offset:6}).setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Bacia ${p.sub||''}</h3><div class="sb">${p.mun||''}${p.loc?' · '+p.loc:''}</div><table><tr><td>Situação</td><td>${p.sit||'—'}</td></tr><tr><td>Área</td><td>${fmt(+p.ha,1)} ha</td></tr></table></div>`).addTo(map); });
 
   montaCamadas(); montaFundos(); montaEstilos(); montaMun(); atualiza();
-  try{ if(localStorage.getItem('tema')==='editorial') poeEstilo('editorial'); }catch(e){}
   setTimeout(()=>{ $('#carga').classList.add('sai'); $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),850); },Math.max(350,1500-performance.now()));
 });
 
@@ -411,7 +410,7 @@ function montaEstilos(){ const h=$('#estilos'); h.innerHTML=''; Object.entries(E
 function poeEstilo(k){ estilo=k; ['noite','editorial','satelite'].forEach(x=>document.body.classList.toggle('t-'+x,x===k)); poeFundo(ESTILOS[k].f); montaEstilos();
   map.setPaintProperty('rede','line-color',corSt()); map.setPaintProperty('rede-novo','line-color',cor('--novo'));
   map.setPaintProperty('rede-brilho','line-color',cor('--ok')); map.setPaintProperty('rede-brilho','line-opacity',ESTILOS[k].brilho?.55:0);
-  atualiza(true); sincTema(); try{localStorage.setItem('tema',k)}catch(e){} }
+  atualiza(true); sincTema(); }
 function sincTema(){ const b=document.getElementById('bTema'); if(b) b.textContent=estilo==='editorial'?'☾ Modo escuro':'☀ Modo claro'; }
 
 // ---- painel esquerdo ----
