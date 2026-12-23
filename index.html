@@ -9,8 +9,8 @@
 <link href="lib/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{--marca:#870000;--ok:#3DDC84;--proj:#7FB2E5;--par:#FF5A5F;--canc:#8A8F98;--novo:#F2C14E}
-body.t-noite{--bg:#0B0D10;--painel:rgba(17,20,25,.78);--borda:rgba(255,255,255,.09);--txt:#F3F4F6;--txt2:#A3A9B4;--txt3:#6B7280;--trilho:rgba(255,255,255,.08);--chip:rgba(255,255,255,.06);--sombra:0 24px 60px rgba(0,0,0,.55);--ok:#3DDC84;--proj:#7FB2E5;--par:#FF5A5F;--canc:#8A8F98;--novo:#E0C88A;--bacia:#E8EAED}
-body.t-editorial{--bg:#F4F2EE;--painel:rgba(255,255,255,.86);--borda:rgba(20,20,20,.10);--txt:#1B1B1B;--txt2:#55595F;--txt3:#8B9097;--trilho:rgba(0,0,0,.07);--chip:rgba(0,0,0,.045);--sombra:0 20px 50px rgba(40,30,20,.16);--ok:#1E8E3E;--proj:#4A7DB3;--par:#C62828;--canc:#7A7F87;--novo:#A8823A;--bacia:#3A3A3A}
+body.t-noite{--bg:#0B0D10;--painel:rgba(0,0,0,.86);--borda:rgba(255,255,255,.09);--txt:#F3F4F6;--txt2:#A3A9B4;--txt3:#6B7280;--trilho:rgba(255,255,255,.08);--chip:rgba(255,255,255,.06);--sombra:0 24px 60px rgba(0,0,0,.55);--ok:#3DDC84;--proj:#7FB2E5;--par:#FF5A5F;--canc:#8A8F98;--novo:#E0C88A;--bacia:#E8EAED}
+body.t-editorial{--bg:#F4F2EE;--painel:rgba(228,230,233,.93);--borda:rgba(20,20,20,.10);--txt:#1B1B1B;--txt2:#55595F;--txt3:#8B9097;--trilho:rgba(0,0,0,.07);--chip:rgba(0,0,0,.045);--sombra:0 20px 50px rgba(40,30,20,.16);--ok:#1E8E3E;--proj:#4A7DB3;--par:#C62828;--canc:#7A7F87;--novo:#A8823A;--bacia:#3A3A3A}
 body.t-satelite{--bg:#06080A;--painel:rgba(8,12,16,.72);--borda:rgba(255,255,255,.14);--txt:#FFFFFF;--txt2:#C9D1D9;--txt3:#8B949E;--trilho:rgba(255,255,255,.12);--chip:rgba(255,255,255,.09);--sombra:0 24px 60px rgba(0,0,0,.6);--ok:#4DFF9A;--proj:#6FD3FF;--par:#FF4D6D;--canc:#B0B6BE;--novo:#FFE39A;--bacia:#FFFFFF}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -170,12 +170,13 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body class="t-satelite">
+<body class="t-noite">
 <div id="mapa"></div>
 <div id="carga"><div><img id="lg0" alt="2S Engenharia e Geotecnologia"><i></i></div></div>
 
 <div class="barra">
   <button id="bLimpo" title="Esconder os painéis e deixar só o mapa">◧ Só o mapa <kbd>H</kbd></button>
+  <button id="bTema" title="Trocar entre modo claro e modo escuro">☀ Modo claro</button>
   <button id="bCheia" title="Tela cheia">⛶ Tela cheia <kbd>F</kbd></button>
   <button id="bTudo" title="Voltar a ver tudo">⌖ Ver tudo</button>
 </div>
@@ -236,18 +237,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=23173953"></script>
-<script src="data/quando.js?v=23173953"></script>
-<script src="data/rede.js?v=23173953"></script>
-<script src="data/bacias.js?v=23173953"></script>
-<script src="data/areas.js?v=23173953"></script>
-<script src="data/ete.js?v=23173953"></script>
-<script src="data/nascentes.js?v=23173953"></script>
-<script src="data/nasc50.js?v=23173953"></script>
-<script src="data/uc.js?v=23173953"></script>
-<script src="data/eee.js?v=23173953"></script>
-<script src="data/recalque.js?v=23173953"></script>
-<script src="data/faixas.js?v=23173953"></script>
+<script src="data/logo.js?v=23175509"></script>
+<script src="data/quando.js?v=23175509"></script>
+<script src="data/rede.js?v=23175509"></script>
+<script src="data/bacias.js?v=23175509"></script>
+<script src="data/areas.js?v=23175509"></script>
+<script src="data/ete.js?v=23175509"></script>
+<script src="data/nascentes.js?v=23175509"></script>
+<script src="data/nasc50.js?v=23175509"></script>
+<script src="data/uc.js?v=23175509"></script>
+<script src="data/eee.js?v=23175509"></script>
+<script src="data/recalque.js?v=23175509"></script>
+<script src="data/faixas.js?v=23175509"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -266,7 +267,7 @@ const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r','r2'].for
 const ESTILOS = {noite:{n:'Noite',f:'escuro',brilho:1}, editorial:{n:'Editorial',f:'claro',brilho:0}, satelite:{n:'Satélite',f:'satelite',brilho:1}};
 const ST = ['Executado','Projetado','Paralisado','Cancelado'];
 const VAR = {Executado:'--ok',Projetado:'--proj',Paralisado:'--par',Cancelado:'--canc'};
-let estilo='satelite', fundo='escuro', mun='', stOn=new Set(ST);
+let estilo='noite', fundo='escuro', mun='', stOn=new Set(ST);
 const cor = v => getComputedStyle(document.body).getPropertyValue(v).trim();
 const fmt = (n,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 
@@ -379,6 +380,7 @@ map.on('load', () => {
     new maplibregl.Popup({offset:6}).setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Bacia ${p.sub||''}</h3><div class="sb">${p.mun||''}${p.loc?' · '+p.loc:''}</div><table><tr><td>Situação</td><td>${p.sit||'—'}</td></tr><tr><td>Área</td><td>${fmt(+p.ha,1)} ha</td></tr></table></div>`).addTo(map); });
 
   montaCamadas(); montaFundos(); montaEstilos(); montaMun(); atualiza();
+  try{ if(localStorage.getItem('tema')==='editorial') poeEstilo('editorial'); }catch(e){}
   setTimeout(()=>{ $('#carga').classList.add('sai'); $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),850); },Math.max(350,1500-performance.now()));
 });
 
@@ -409,7 +411,8 @@ function montaEstilos(){ const h=$('#estilos'); h.innerHTML=''; Object.entries(E
 function poeEstilo(k){ estilo=k; ['noite','editorial','satelite'].forEach(x=>document.body.classList.toggle('t-'+x,x===k)); poeFundo(ESTILOS[k].f); montaEstilos();
   map.setPaintProperty('rede','line-color',corSt()); map.setPaintProperty('rede-novo','line-color',cor('--novo'));
   map.setPaintProperty('rede-brilho','line-color',cor('--ok')); map.setPaintProperty('rede-brilho','line-opacity',ESTILOS[k].brilho?.55:0);
-  atualiza(true); }
+  atualiza(true); sincTema(); try{localStorage.setItem('tema',k)}catch(e){} }
+function sincTema(){ const b=document.getElementById('bTema'); if(b) b.textContent=estilo==='editorial'?'☾ Modo escuro':'☀ Modo claro'; }
 
 // ---- painel esquerdo ----
 function montaMun(){ const s=$('#selMun'), ms=[...new Set(R.map(f=>f.properties.mun))].sort((a,b)=>a.localeCompare(b,'pt'));
@@ -463,7 +466,7 @@ const sinc=()=>{ $('#abaE').textContent=B.contains('semE')?'›':'‹'; $('#abaD
 const limpa=()=>{ const tudo=B.contains('semE')&&B.contains('semD'); B.toggle('semE',!tudo); B.toggle('semD',!tudo); sinc(); };
 $('#abaE').onclick=()=>{ B.toggle('semE'); sinc(); }; $('#abaD').onclick=()=>{ B.toggle('semD'); sinc(); };
 const margem=()=>({left:B.contains("semE")?70:424,right:B.contains('semD')?70:340,top:130,bottom:120});
-$('#bLimpo').onclick=limpa; $('#bTudo').onclick=()=>vaiPara('');
+$('#bLimpo').onclick=limpa; $('#bTema').onclick=()=>poeEstilo(estilo==='editorial'?'noite':'editorial'); $('#bTudo').onclick=()=>vaiPara('');
 const cheia=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 $('#bCheia').onclick=cheia;
 addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='h'||e.key==='H') limpa(); if(e.key==='f'||e.key==='F') cheia(); });
