@@ -100,8 +100,8 @@ select option{color:#111}
 .sub{padding:2px 0 6px 38px;display:flex;gap:6px;flex-wrap:wrap}
 .chip{all:unset;cursor:pointer;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px;border:1px solid var(--borda);display:flex;align-items:center;gap:6px;transition:opacity .2s}
 .chip.off{opacity:.35}
-.fundos{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.fundos button{all:unset;cursor:pointer;text-align:center;font-size:10px;font-weight:700;color:var(--txt2)}
+.fundos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fundos button{all:unset;cursor:pointer;text-align:center;font-size:9.5px;font-weight:700;color:var(--txt2)}
 .fundos i{display:block;height:44px;border-radius:10px;border:2px solid transparent;margin-bottom:5px;background-size:cover;background-position:center;transition:border-color .2s,transform .2s}
 .fundos button:hover i{transform:translateY(-2px)}
 .fundos button.on i{border-color:var(--marca)}
@@ -235,18 +235,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=22223752"></script>
-<script src="data/quando.js?v=22223752"></script>
-<script src="data/rede.js?v=22223752"></script>
-<script src="data/bacias.js?v=22223752"></script>
-<script src="data/areas.js?v=22223752"></script>
-<script src="data/ete.js?v=22223752"></script>
-<script src="data/nascentes.js?v=22223752"></script>
-<script src="data/nasc50.js?v=22223752"></script>
-<script src="data/uc.js?v=22223752"></script>
-<script src="data/eee.js?v=22223752"></script>
-<script src="data/recalque.js?v=22223752"></script>
-<script src="data/faixas.js?v=22223752"></script>
+<script src="data/logo.js?v=22225253"></script>
+<script src="data/quando.js?v=22225253"></script>
+<script src="data/rede.js?v=22225253"></script>
+<script src="data/bacias.js?v=22225253"></script>
+<script src="data/areas.js?v=22225253"></script>
+<script src="data/ete.js?v=22225253"></script>
+<script src="data/nascentes.js?v=22225253"></script>
+<script src="data/nasc50.js?v=22225253"></script>
+<script src="data/uc.js?v=22225253"></script>
+<script src="data/eee.js?v=22225253"></script>
+<script src="data/recalque.js?v=22225253"></script>
+<script src="data/faixas.js?v=22225253"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -257,6 +257,7 @@ const FUNDOS = {
   escuro:{n:'Escuro',t:E+'Canvas/World_Dark_Gray_Base'+T,r:E+'Canvas/World_Dark_Gray_Reference'+T,mz:16,p:E+'Canvas/World_Dark_Gray_Base'+P},
   claro:{n:'Claro',t:E+'Canvas/World_Light_Gray_Base'+T,r:E+'Canvas/World_Light_Gray_Reference'+T,mz:16,p:E+'Canvas/World_Light_Gray_Base'+P},
   ruas:{n:'Ruas',t:E+'World_Street_Map'+T,mz:19,p:E+'World_Street_Map'+P},
+  topo:{n:'Topográfico',t:E+'World_Topo_Map'+T,mz:19,p:E+'World_Topo_Map'+P},
   satelite:{n:'Satélite',t:E+'World_Imagery'+T,r:E+'Reference/World_Boundaries_and_Places'+T,mz:19,p:E+'World_Imagery'+P}
 };
 const FS={}, FL=[]; Object.entries(FUNDOS).forEach(([k,f])=>{ ['t','r'].forEach(x=>{ if(!f[x]) return; const id='f-'+k+'-'+x; FS[id]={type:'raster',tiles:[f[x]],tileSize:256,maxzoom:f.mz,attribution:'Fundo © Esri'}; FL.push({id,type:'raster',source:id,layout:{visibility:k==='escuro'?'visible':'none'}}); }); });
