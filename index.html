@@ -155,17 +155,23 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 .maplibregl-ctrl-scale{background:var(--painel)!important;color:var(--txt2)!important;border-color:var(--txt3)!important;font:600 10px "JetBrains Mono"!important}
 .maplibregl-ctrl-attrib{background:transparent!important;color:var(--txt3)!important;font-size:9px}
 .maplibregl-ctrl-attrib a{color:var(--txt3)!important}
-#carga{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:200;transition:opacity .6s}
+#carga{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:200;transition:opacity .7s ease .1s}
+#carga>div{display:grid;justify-items:center;gap:22px;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#carga.sai>div{transform:scale(1.05);opacity:0}
+#carga i{display:block;width:min(300px,56vw);height:2px;border-radius:2px;background:#eee;overflow:hidden}
+#carga i:after{content:"";display:block;height:100%;background:#870000;transform-origin:left;animation:enche 1.35s cubic-bezier(.4,0,.2,1) .15s both}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #carga div{text-align:center;color:var(--txt2);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-#carga img{width:min(300px,56vw);height:auto;animation:entra .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes entra{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#carga img{width:min(300px,56vw);height:auto;animation:entra .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#carga img,#carga i:after{animation:none}}
 @keyframes pulsa{50%{transform:scale(1.05);opacity:.75}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="t-noite">
 <div id="mapa"></div>
-<div id="carga"><img id="lg0" alt="2S Engenharia e Geotecnologia"></div>
+<div id="carga"><div><img id="lg0" alt="2S Engenharia e Geotecnologia"><i></i></div></div>
 
 <div class="barra">
   <button id="bLimpo" title="Esconder os painéis e deixar só o mapa">◧ Só o mapa <kbd>H</kbd></button>
@@ -229,18 +235,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=22222854"></script>
-<script src="data/quando.js?v=22222854"></script>
-<script src="data/rede.js?v=22222854"></script>
-<script src="data/bacias.js?v=22222854"></script>
-<script src="data/areas.js?v=22222854"></script>
-<script src="data/ete.js?v=22222854"></script>
-<script src="data/nascentes.js?v=22222854"></script>
-<script src="data/nasc50.js?v=22222854"></script>
-<script src="data/uc.js?v=22222854"></script>
-<script src="data/eee.js?v=22222854"></script>
-<script src="data/recalque.js?v=22222854"></script>
-<script src="data/faixas.js?v=22222854"></script>
+<script src="data/logo.js?v=22223118"></script>
+<script src="data/quando.js?v=22223118"></script>
+<script src="data/rede.js?v=22223118"></script>
+<script src="data/bacias.js?v=22223118"></script>
+<script src="data/areas.js?v=22223118"></script>
+<script src="data/ete.js?v=22223118"></script>
+<script src="data/nascentes.js?v=22223118"></script>
+<script src="data/nasc50.js?v=22223118"></script>
+<script src="data/uc.js?v=22223118"></script>
+<script src="data/eee.js?v=22223118"></script>
+<script src="data/recalque.js?v=22223118"></script>
+<script src="data/faixas.js?v=22223118"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -366,7 +372,7 @@ map.on('load', () => {
     new maplibregl.Popup({offset:6}).setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Bacia ${p.sub||''}</h3><div class="sb">${p.mun||''}${p.loc?' · '+p.loc:''}</div><table><tr><td>Situação</td><td>${p.sit||'—'}</td></tr><tr><td>Área</td><td>${fmt(+p.ha,1)} ha</td></tr></table></div>`).addTo(map); });
 
   montaCamadas(); montaFundos(); montaEstilos(); montaMun(); atualiza();
-  setTimeout(()=>{ $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),600); },Math.max(350,1500-performance.now()));
+  setTimeout(()=>{ $('#carga').classList.add('sai'); $('#carga').style.opacity=0; setTimeout(()=>$('#carga').remove(),850); },Math.max(350,1500-performance.now()));
 });
 
 // ---- painel direito ----
