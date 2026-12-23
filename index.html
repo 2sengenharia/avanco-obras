@@ -235,18 +235,18 @@ body.t-noite .maplibregl-ctrl-group button span,body.t-satelite .maplibregl-ctrl
 <div class="rodape" id="rodape">2S Engenharia e Geotecnologia · atualização automática</div>
 
 <script src="lib/maplibre-gl.js"></script>
-<script src="data/logo.js?v=23113801"></script>
-<script src="data/quando.js?v=23113801"></script>
-<script src="data/rede.js?v=23113801"></script>
-<script src="data/bacias.js?v=23113801"></script>
-<script src="data/areas.js?v=23113801"></script>
-<script src="data/ete.js?v=23113801"></script>
-<script src="data/nascentes.js?v=23113801"></script>
-<script src="data/nasc50.js?v=23113801"></script>
-<script src="data/uc.js?v=23113801"></script>
-<script src="data/eee.js?v=23113801"></script>
-<script src="data/recalque.js?v=23113801"></script>
-<script src="data/faixas.js?v=23113801"></script>
+<script src="data/logo.js?v=23114418"></script>
+<script src="data/quando.js?v=23114418"></script>
+<script src="data/rede.js?v=23114418"></script>
+<script src="data/bacias.js?v=23114418"></script>
+<script src="data/areas.js?v=23114418"></script>
+<script src="data/ete.js?v=23114418"></script>
+<script src="data/nascentes.js?v=23114418"></script>
+<script src="data/nasc50.js?v=23114418"></script>
+<script src="data/uc.js?v=23114418"></script>
+<script src="data/eee.js?v=23114418"></script>
+<script src="data/recalque.js?v=23114418"></script>
+<script src="data/faixas.js?v=23114418"></script>
 <script>
 const D = window.DADOS, $ = s => document.querySelector(s);
 ['lg0','lg1'].forEach(i => $('#'+i).src = LOGO.cor); $('#lgA').src = LOGO.acciona; $('#lgS').src = LOGO.sanepar;
@@ -289,7 +289,7 @@ map.on('error',e=>{ const f=(e.sourceId||'')+((e.error&&e.error.url)||''); if(!f
 
 const IC = {ete:'<svg viewBox="0 0 24 24"><path class="c" d="M12 1.8c-1.6 2.1-2.4 3.2-2.4 4.4a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.3-2.4-4.4z"/><path d="M3.5 10.5v8a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/><path d="M6.5 14.2c1.4-1.4 2.7-1.4 4.1 0s2.7 1.4 4.1 0 1.9-1 2.8-.4"/><path d="M6.5 17.6c1.4-1.4 2.7-1.4 4.1 0s2.7 1.4 4.1 0 1.9-1 2.8-.4"/></svg>', eee:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="13.5" r="7"/><path d="M10.5 6.5H20.5V10.5"/><path class="c" d="M7.6 9.8l7 3.7-7 3.7z"/></svg>'};
 const CAMADAS = [
-  {id:'rede', n:'Rede coletora', tipo:'ln', v:'--ok', on:1, ls:['rede-brilho','rede','rede-novo','rede-toque']},
+  {id:'rede', n:'Rede coletora', tipo:'ln', v:'--ok', on:1, ls:['rede-brilho','rede','rede-novo','rede-seta','rede-toque']},
   {id:'bacias', n:'Bacias de esgotamento', tipo:'sw', v:'--bacia', on:1, ls:['bacias-f']},
   {id:'areas', n:'Áreas de atendimento', tipo:'sw', v:'--txt3', on:0, ls:['areas-f','areas-l']},
   {id:'ete', n:'Estações de tratamento (ETE)', tipo:'pt', c:'#5A3A22', on:1, ls:[]},
@@ -304,6 +304,7 @@ const CAMADAS = [
   {id:'ti', n:'Terra indígena', off:1, em:'nenhuma na área'}
 ];
 
+function filtroSeta(){ return filtroRede(['in',['get','sent'],['literal',[1,-1]]]); }
 function filtroRede(extra){ const f=['all',['in',['get','st'],['literal',[...stOn]]]]; if(mun) f.push(['==',['get','mun'],mun]); if(extra) f.push(extra); return f; }
 const corSt = () => ['match',['get','st'],'Executado',cor('--ok'),'Paralisado',cor('--par'),'Cancelado',cor('--canc'),cor('--proj')];
 
@@ -324,6 +325,8 @@ map.on('load', () => {
   L({id:'rede-brilho',type:'line',source:'rede',filter:filtroRede(['==',['get','st'],'Executado']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cor('--ok'),'line-blur':6,'line-opacity':.55,'line-width':['interpolate',['linear'],['zoom'],8,3,13,7,17,14]}});
   L({id:'rede',type:'line',source:'rede',filter:filtroRede(['==',['get','orig'],'ArcGIS']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':corSt(),'line-width':['interpolate',['linear'],['zoom'],8,1,12,1.8,15,3.2,18,6]}});
   L({id:'rede-novo',type:'line',source:'rede',filter:filtroRede(['==',['get','orig'],'A subir']),layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cor('--novo'),'line-opacity':.9,'line-width':['interpolate',['linear'],['zoom'],8,.7,12,1.2,15,1.9,18,3.4]}});
+  { const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'); x.lineJoin='round'; x.beginPath(); x.moveTo(7,6); x.lineTo(26,16); x.lineTo(7,26); x.lineTo(12,16); x.closePath(); x.lineWidth=3; x.strokeStyle='rgba(11,13,16,.75)'; x.stroke(); x.fillStyle='#fff'; x.fill(); map.addImage('seta',x.getImageData(0,0,32,32),{pixelRatio:2}); }
+  L({id:'rede-seta',type:'symbol',source:'rede',minzoom:13.5,filter:filtroSeta(),layout:{'symbol-placement':'line','symbol-spacing':['interpolate',['linear'],['zoom'],14,55,18,110],'icon-image':'seta','icon-size':['interpolate',['linear'],['zoom'],13.5,.5,16,.8,19,1.15],'icon-rotate':['case',['==',['get','sent'],-1],180,0],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true}});
   L({id:'rede-toque',type:'line',source:'rede',filter:filtroRede(),paint:{'line-color':'#fff','line-opacity':['case',['boolean',['feature-state','h'],false],.9,0],'line-width':['interpolate',['linear'],['zoom'],8,6,15,10]}});
   L({id:'recalque',type:'line',source:'recalque',layout:{'line-cap':'round'},paint:{'line-color':'#B5835A','line-dasharray':[1,1.8],'line-width':['interpolate',['linear'],['zoom'],9,1.5,14,3.5,18,6]}});
   L({id:'recalque-toque',type:'line',source:'recalque',paint:{'line-color':'#fff','line-opacity':0,'line-width':12}});
@@ -394,7 +397,7 @@ function liga(c,on){ c.on=on;
     s.onerror=()=>{ c.carregando=false; c.on=false; const i=document.querySelectorAll('#cam input')[CAMADAS.filter(x=>!x.off).indexOf(c)]; if(i){ i.checked=false; i.closest('label').title='Não foi possível carregar esta camada. Tente de novo.'; } };
     document.body.append(s); return; }
   c.ls.forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',on?'visible':'none')); }
-function refiltra(){ map.setFilter('rede-brilho',filtroRede(['==',['get','st'],'Executado'])); map.setFilter('rede',filtroRede(['==',['get','orig'],'ArcGIS'])); map.setFilter('rede-novo',filtroRede(['==',['get','orig'],'A subir'])); map.setFilter('rede-toque',filtroRede()); }
+function refiltra(){ map.setFilter('rede-brilho',filtroRede(['==',['get','st'],'Executado'])); map.setFilter('rede',filtroRede(['==',['get','orig'],'ArcGIS'])); map.setFilter('rede-novo',filtroRede(['==',['get','orig'],'A subir'])); map.setFilter('rede-toque',filtroRede()); map.setFilter('rede-seta',filtroSeta()); }
 function montaFundos(){ const h=$('#fundos'); h.innerHTML=''; Object.entries(FUNDOS).forEach(([k,f])=>{ const b=document.createElement('button'); b.className=k===fundo?'on':''; b.innerHTML=`<i style="background-image:url(${f.p})"></i>${f.n}`; b.onclick=()=>poeFundo(k); h.append(b); }); }
 function poeFundo(k){ fundo=k; FL.forEach(l=>map.setLayoutProperty(l.id,'visibility',l.id.startsWith('f-'+k+'-')?'visible':'none')); montaFundos(); }
 function montaEstilos(){ const h=$('#estilos'); h.innerHTML=''; Object.entries(ESTILOS).forEach(([k,e])=>{ const b=document.createElement('button'); b.className=k===estilo?'on':''; b.textContent=e.n; b.onclick=()=>poeEstilo(k); h.append(b); }); }
