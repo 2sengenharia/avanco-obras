@@ -1,1 +1,1 @@
-window.DADOS_EM="31/12/2026 23:29";
+window.DADOS_EM="01/01/2027 00:39";
